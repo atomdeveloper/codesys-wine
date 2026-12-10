@@ -1,0 +1,3015 @@
+{
+  "scope": "Private two-output Xorg dummy server; original retained tests, not re-executed while preparing this bundle.",
+  "cases": [
+    "Monitor relocation with negative Windows coordinates",
+    "Primary output change",
+    "Output resolution change",
+    "Repeated refresh without layout change",
+    "Secondary output disabled",
+    "Secondary output re-enabled and made primary",
+    "Repeated stable refresh after reconnect"
+  ],
+  "limitations": [
+    "Initial fresh-prefix API snapshot reports only primary monitor identically for all variants; explicitly separated from 21 post-initialization checks.",
+    "Fresh process B can trigger enumeration; this proves persistent-process stale-cache corruption and its correction, not automatic event handling in isolation.",
+    "No UI click or real dock hardware test was performed."
+  ],
+  "runs": {
+    "shipped_original_initial_suite": {
+      "checks": 11,
+      "failures": 6,
+      "probe_exit": 0,
+      "exception": null,
+      "initialization_snapshot": {
+        "step": "01-initial-A",
+        "expected": [
+          [
+            0,
+            0,
+            1920,
+            1080,
+            1
+          ],
+          [
+            1920,
+            0,
+            3200,
+            720,
+            0
+          ]
+        ],
+        "observed": [
+          [
+            0,
+            0,
+            1920,
+            1080,
+            1
+          ]
+        ],
+        "matches_host": false
+      },
+      "steps": [
+        {
+          "step": "01-initial-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "02-prime-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "03-relocated-B",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "04-relocated-A-before-refresh",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "05-relocated-A-refresh",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "06-relocated-B-after-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "07-primary-B",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "08-primary-A-refresh",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "09-primary-B-after-A",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "10-resized-B",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "11-resized-A-refresh",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "12-resized-B-after-A",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        }
+      ],
+      "mapped_modules": [
+        {
+          "module": "win32u.so",
+          "sha256": "b3bb862fa9d5295c6f5d5b0949ecc4148793963749be1981ba3353495adf8978"
+        },
+        {
+          "module": "winex11.so",
+          "sha256": "899c69a72db116ea72059584aa783274bf5105371026332c7deeebf29593c368"
+        }
+      ]
+    },
+    "rebuilt_unpatched_initial_suite": {
+      "checks": 11,
+      "failures": 6,
+      "probe_exit": 0,
+      "exception": null,
+      "initialization_snapshot": {
+        "step": "01-initial-A",
+        "expected": [
+          [
+            0,
+            0,
+            1920,
+            1080,
+            1
+          ],
+          [
+            1920,
+            0,
+            3200,
+            720,
+            0
+          ]
+        ],
+        "observed": [
+          [
+            0,
+            0,
+            1920,
+            1080,
+            1
+          ]
+        ],
+        "matches_host": false
+      },
+      "steps": [
+        {
+          "step": "01-initial-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "02-prime-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "03-relocated-B",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "04-relocated-A-before-refresh",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "05-relocated-A-refresh",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "06-relocated-B-after-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "07-primary-B",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "08-primary-A-refresh",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "09-primary-B-after-A",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "10-resized-B",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "11-resized-A-refresh",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "12-resized-B-after-A",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        }
+      ],
+      "mapped_modules": [
+        {
+          "module": "win32u.so",
+          "sha256": "b3bb862fa9d5295c6f5d5b0949ecc4148793963749be1981ba3353495adf8978"
+        },
+        {
+          "module": "winex11.so",
+          "sha256": "09e24b90effb267c1f6db57d553b41e68aa444e1d6ac2de11381a92a184ad704"
+        }
+      ]
+    },
+    "candidate_initial_suite": {
+      "checks": 11,
+      "failures": 0,
+      "probe_exit": 0,
+      "exception": null,
+      "initialization_snapshot": {
+        "step": "01-initial-A",
+        "expected": [
+          [
+            0,
+            0,
+            1920,
+            1080,
+            1
+          ],
+          [
+            1920,
+            0,
+            3200,
+            720,
+            0
+          ]
+        ],
+        "observed": [
+          [
+            0,
+            0,
+            1920,
+            1080,
+            1
+          ]
+        ],
+        "matches_host": false
+      },
+      "steps": [
+        {
+          "step": "01-initial-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "02-prime-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "03-relocated-B",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "04-relocated-A-before-refresh",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "05-relocated-A-refresh",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "06-relocated-B-after-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "07-primary-B",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "08-primary-A-refresh",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "09-primary-B-after-A",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "10-resized-B",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "11-resized-A-refresh",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "12-resized-B-after-A",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        }
+      ],
+      "mapped_modules": [
+        {
+          "module": "win32u.so",
+          "sha256": "b3bb862fa9d5295c6f5d5b0949ecc4148793963749be1981ba3353495adf8978"
+        },
+        {
+          "module": "winex11.so",
+          "sha256": "7c66bc3c690fa6cdf2505124eb2bc45887c35ab977aa4e2f1731f75c6762586f"
+        }
+      ]
+    },
+    "rebuilt_unpatched_complete": {
+      "checks": 21,
+      "failures": 12,
+      "probe_exit": 0,
+      "exception": null,
+      "initialization_snapshot": {
+        "step": "01-initial-A",
+        "expected": [
+          [
+            0,
+            0,
+            1920,
+            1080,
+            1
+          ],
+          [
+            1920,
+            0,
+            3200,
+            720,
+            0
+          ]
+        ],
+        "observed": [
+          [
+            0,
+            0,
+            1920,
+            1080,
+            1
+          ]
+        ],
+        "matches_host": false
+      },
+      "steps": [
+        {
+          "step": "01-initial-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "02-prime-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "03-relocated-B",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "04-relocated-A-before-refresh",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "05-relocated-A-refresh",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "06-relocated-B-after-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "07-primary-B",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "08-primary-A-refresh",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "09-primary-B-after-A",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "10-resized-B",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "11-resized-A-refresh",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "12-resized-B-after-A",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "13-stable-A-refresh",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "14-stable-B-after-A",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "15-disconnected-B",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "16-disconnected-A-refresh",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "17-disconnected-B-after-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "18-reconnected-B",
+          "expected": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "19-reconnected-A-refresh",
+          "expected": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "20-reconnected-B-after-A",
+          "expected": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "21-reconnected-stable-A-refresh",
+          "expected": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "22-reconnected-stable-B-after-A",
+          "expected": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": false
+        }
+      ],
+      "mapped_modules": [
+        {
+          "module": "win32u.so",
+          "sha256": "b3bb862fa9d5295c6f5d5b0949ecc4148793963749be1981ba3353495adf8978"
+        },
+        {
+          "module": "winex11.so",
+          "sha256": "09e24b90effb267c1f6db57d553b41e68aa444e1d6ac2de11381a92a184ad704"
+        }
+      ]
+    },
+    "candidate_complete": {
+      "checks": 21,
+      "failures": 0,
+      "probe_exit": 0,
+      "exception": null,
+      "initialization_snapshot": {
+        "step": "01-initial-A",
+        "expected": [
+          [
+            0,
+            0,
+            1920,
+            1080,
+            1
+          ],
+          [
+            1920,
+            0,
+            3200,
+            720,
+            0
+          ]
+        ],
+        "observed": [
+          [
+            0,
+            0,
+            1920,
+            1080,
+            1
+          ]
+        ],
+        "matches_host": false
+      },
+      "steps": [
+        {
+          "step": "01-initial-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": false
+        },
+        {
+          "step": "02-prime-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              0,
+              3200,
+              720,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "03-relocated-B",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "04-relocated-A-before-refresh",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "05-relocated-A-refresh",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "06-relocated-B-after-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ],
+            [
+              1920,
+              -720,
+              3200,
+              0,
+              0
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "07-primary-B",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "08-primary-A-refresh",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "09-primary-B-after-A",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "10-resized-B",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "11-resized-A-refresh",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "12-resized-B-after-A",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "13-stable-A-refresh",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "14-stable-B-after-A",
+          "expected": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              720,
+              0,
+              1800,
+              0
+            ],
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "15-disconnected-B",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "16-disconnected-A-refresh",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "17-disconnected-B-after-A",
+          "expected": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              0,
+              0,
+              1920,
+              1080,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "18-reconnected-B",
+          "expected": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "19-reconnected-A-refresh",
+          "expected": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "20-reconnected-B-after-A",
+          "expected": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "21-reconnected-stable-A-refresh",
+          "expected": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        },
+        {
+          "step": "22-reconnected-stable-B-after-A",
+          "expected": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "observed": [
+            [
+              -1920,
+              0,
+              0,
+              1080,
+              0
+            ],
+            [
+              0,
+              0,
+              1280,
+              720,
+              1
+            ]
+          ],
+          "matches_host": true
+        }
+      ],
+      "mapped_modules": [
+        {
+          "module": "win32u.so",
+          "sha256": "b3bb862fa9d5295c6f5d5b0949ecc4148793963749be1981ba3353495adf8978"
+        },
+        {
+          "module": "winex11.so",
+          "sha256": "7c66bc3c690fa6cdf2505124eb2bc45887c35ab977aa4e2f1731f75c6762586f"
+        }
+      ]
+    }
+  }
+}

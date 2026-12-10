@@ -1,0 +1,55 @@
+{
+  "source_package": "11.20+git20261028.66caeb4-1adv3~24.04+recipe1~ubuntu24.04.1",
+  "patch_sha256": "d4ab2469ea8e0435943b92c855e868ab9edb545689158118adaeb704def0fcc0",
+  "candidate_sha256": "7c66bc3c690fa6cdf2505124eb2bc45887c35ab977aa4e2f1731f75c6762586f",
+  "original_sha256": "899c69a72db116ea72059584aa783274bf5105371026332c7deeebf29593c368",
+  "baseline_source": {
+    "display.c": "bc97280528324e664e8fb3367ac8b2394fd07e58d65c34a3aa5556cdc6e743f8",
+    "x11drv.h": "bb3f2dbdf084bd9b42a38441e5d823b502ba86666a141f98e5af341d577f4afc",
+    "xrandr.c": "8bf33ab256a5ab3c1d68cc537ffdc80649ee078110de7326743c85528c3682b8",
+    "xvidmode.c": "357bad6b921263f342a516c7518495e77c159a28752396885cf91859fece97c7"
+  },
+  "patched_source": {
+    "display.c": "00dbbff2388b0da1cb6c0e5769d5308580c0f97f0ad1d12766cae022c3ce744d",
+    "x11drv.h": "bcf17e33109636538e0c828c15f3bb2fd500c2dbfd226d081473546e7bf69381",
+    "xrandr.c": "93891cfe84eabfd101dbee877c767fbad9c4cca04ced702456b334042bd20886",
+    "xvidmode.c": "5c8709bd4c966cc2837bf7110157bcfbedfd28f66abd1062e11819dccc9e12af"
+  },
+  "build_exit_code": 0,
+  "scope": "Only winex11.so; invalidate process-local XRandR modes before full display enumeration. No event pumping, no win32u changes, no workarea patch.",
+  "comparison_baseline_sha256": "09e24b90effb267c1f6db57d553b41e68aa444e1d6ac2de11381a92a184ad704",
+  "abi_comparison": {
+    "installed_original": {
+      "imports_equal": true,
+      "export_abi_equal": true,
+      "needed_equal": true,
+      "soname_equal": true,
+      "dynamic_flags_equal": false,
+      "elf_header_equal": true,
+      "export_objects_equal": true,
+      "imports_removed": [],
+      "imports_added": [],
+      "exports_removed": [],
+      "exports_added": []
+    },
+    "rebuilt_baseline": {
+      "imports_equal": true,
+      "export_abi_equal": true,
+      "needed_equal": true,
+      "soname_equal": true,
+      "dynamic_flags_equal": true,
+      "elf_header_equal": true,
+      "export_objects_equal": true,
+      "imports_removed": [],
+      "imports_added": [],
+      "exports_removed": [],
+      "exports_added": []
+    }
+  },
+  "production_smoke": {
+    "loaded_candidate_hash_verified": true,
+    "application_startup_succeeded": true,
+    "live_host_display_not_changed_during_smoke": true,
+    "no_personal_project_details_included": true
+  }
+}

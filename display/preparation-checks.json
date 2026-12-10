@@ -1,0 +1,14 @@
+{
+  "prepared_utc": "2026-12-10T03:24:48.625331+00:00",
+  "python_ast": "passed",
+  "shell_syntax": "passed",
+  "recorded_result_consistency": "passed",
+  "private_identifier_scan": "passed",
+  "portable_runtime_execution": "not run; prohibited during preparation",
+  "original_probe_sources_byte_identical": {
+    "persistent": true,
+    "snapshot": true
+  },
+  "wine_patch_sha256": "d4ab2469ea8e0435943b92c855e868ab9edb545689158118adaeb704def0fcc0",
+  "submission_status": "Local experimental generated code/test reference only; factual bug-report draft not submitted"
+}

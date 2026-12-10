@@ -1,0 +1,56 @@
+{
+  "checked_utc": "2026-12-10T03:21:33.160811+00:00",
+  "upstream_mirror": "https://github.com/wine-mirror/wine",
+  "commit": "f62d10f7ac5acc5ec38615f9b5eae47ed2218a5a",
+  "commit_date": "2026-12-09T22:15:29Z",
+  "commit_subject": "d3dx9_36/tests: Fix some CTAB sizes.",
+  "files": [
+    {
+      "file": "dlls/winex11.drv/display.c",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/f62d10f7ac5acc5ec38615f9b5eae47ed2218a5a/dlls/winex11.drv/display.c",
+      "sha256": "bc97280528324e664e8fb3367ac8b2394fd07e58d65c34a3aa5556cdc6e743f8"
+    },
+    {
+      "file": "dlls/winex11.drv/xrandr.c",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/f62d10f7ac5acc5ec38615f9b5eae47ed2218a5a/dlls/winex11.drv/xrandr.c",
+      "sha256": "8bf33ab256a5ab3c1d68cc537ffdc80649ee078110de7326743c85528c3682b8"
+    },
+    {
+      "file": "dlls/winex11.drv/x11drv.h",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/f62d10f7ac5acc5ec38615f9b5eae47ed2218a5a/dlls/winex11.drv/x11drv.h",
+      "sha256": "a791bb95f538c6abfb8ab8a6f03dc27f966af9f9f4960fe977f5e5de1f27fe72"
+    },
+    {
+      "file": "dlls/winex11.drv/xvidmode.c",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/f62d10f7ac5acc5ec38615f9b5eae47ed2218a5a/dlls/winex11.drv/xvidmode.c",
+      "sha256": "357bad6b921263f342a516c7518495e77c159a28752396885cf91859fece97c7"
+    }
+  ],
+  "assessment": {
+    "duplicate_in_current_files": false,
+    "basis": "display.c, xrandr.c and xvidmode.c match the tested unpatched source byte-for-byte; current x11drv.h lacks the new callback, and its surrounding context differs by one line.",
+    "patch_dry_run": "All four hunks/files apply; x11drv.h offset+1line; no fuzz.",
+    "upstream_runtime_tested": false,
+    "pending_review_limit": "No exhaustive search of unmerged merge requests; historical MR5060 discusses alternative per-process RandR event handling."
+  },
+  "related_public_references": [
+    {
+      "url": "https://www.winehq.org/pipermail/wine-devel/2021-May/187010.html",
+      "purpose": "Original XRandR1.4 current-mode cache patch."
+    },
+    {
+      "url": "https://list.winehq.org/hyperkitty/list/wine-gitlab%40list.winehq.org/thread/MWHNDHCGDELZ2O6UF4SOXBMYI2MHOT6N/",
+      "purpose": "Historical MR5060 proposed more general per-process RandR event subscription/pumping; not asserted to be the same accepted fix."
+    },
+    {
+      "url": "https://github.com/wine-mirror/wine/tree/f62d10f7ac5acc5ec38615f9b5eae47ed2218a5a",
+      "purpose": "Immutable source revision checked."
+    }
+  ],
+  "contribution_policy": {
+    "status": "Generated source and tests are local experimental references, not accepted Wine code contributions.",
+    "maintainer_statement": "https://list.winehq.org/hyperkitty/list/wine-gitlab%40list.winehq.org/thread/ABYYL5GDG2JA7P25CUY7V3W5BJ3MGWLD/",
+    "broader_statement": "https://list.winehq.org/hyperkitty/list/wine-devel%40list.winehq.org/message/PKPXWOWINTTYWEE5CKLDXGNDBDFCAET4/",
+    "route": "Consider a transparent factual bug report. No invented authorship/signoff and no code/test submission from this bundle."
+  }
+}

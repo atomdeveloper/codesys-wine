@@ -1,0 +1,60 @@
+Draft report: XRandR display refresh can restore stale process-local geometry
+
+Disclosure: this report was prepared with LLM assistance. The observations came
+from an AI-generated local experimental harness. No generated code or tests are
+proposed for inclusion in Wine. A maintainer should independently reproduce and
+implement any accepted fix under the project's contribution rules.
+
+Environment
+-----------
+Wine-based 11.20 build on Linux x86-64, X11 driver, with an isolated Xorg dummy
+server exposing two outputs and multiple modes. A production desktop exhibiting
+the original issue used XWayland, but the regression below needs no Wayland,
+application, private project, network device or physical monitor changes.
+
+Reproduction outline
+--------------------
+1. Use a new Wine prefix on a private Xorg server with two dummy outputs.
+   Start at primary 1920x1080 at (0,0), secondary 1280x720 at (1920,0).
+2. Keep process A alive and request a full display refresh, which primes its
+   XRandR current-mode cache. The local experiment used Wine's internal
+   DisplayModeChanged operation, not a portable Windows API.
+3. Move the primary output down to (0,720), leaving the secondary at (1920,0).
+4. Query the layout with a fresh process B. It is correct relative to the
+   primary origin: primary (0,0)-(1920,1080), secondary
+   (1920,-720)-(3200,0). A plain snapshot in A also sees the correct layout.
+5. Request another full refresh from the already-running A.
+6. The unpatched driver restores the old secondary rectangle
+   (1920,0)-(3200,720). A fresh B sees the same incorrect shared state.
+
+Changing the primary output, resizing the second output, and reconnecting it
+also reproduce regressions after A refresh. Repeated refreshes while the host
+layout stays stable do not repair the stale state.
+
+Expected behavior
+-----------------
+Refreshing devices should preserve the current host geometry rather than
+replace correct shared geometry with stale data from an older process.
+This is a host/Wine consistency expectation. Native Windows behavior was not
+tested, and the internal operation has no claimed Windows ABI equivalence.
+
+Local evidence
+--------------
+A rebuilt unmodified driver failed 12 of 21 post-initialization checks. The
+local experiment that invalidated the XRandR process cache before full device
+enumeration passed all 21. Loaded-module paths/hashes were checked. The initial
+fresh-prefix one-monitor snapshot was identical in both variants and excluded
+from those post-initialization counts. No private user data is needed to
+reproduce the issue. The recorded run did not test actual mouse input.
+
+Suggested investigation
+-----------------------
+Check how xrandr14_get_id / xrandr14_get_current_mode reuse process-local cached
+modes when X11DRV_UpdateDisplayDevices performs full enumeration, especially
+for a process that does not own the desktop event thread. A newer process may
+have refreshed shared state without invalidating the older process's cache.
+Consider the earlier MR5060 work on per-process RandR event handling as well;
+the local experiment does not establish the best upstream architecture.
+
+The current-source comparison and public references are in upstream-check.json.
+This remains a draft for factual review; nothing has been submitted.
