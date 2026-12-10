@@ -1,0 +1,101 @@
+{
+  "status": "experimental_local_reference_not_eligible_for_Wine_submission",
+  "llm_generated_implementation_and_test": true,
+  "native_windows_run": false,
+  "source": {
+    "source_package_version": "11.20+git20261028.66caeb4-1adv3~24.04+recipe1~ubuntu24.04.1",
+    "upstream_snapshot": "66caeb4",
+    "recipe_commit": "683cdfe35bdaced02affcc54e7fa773a0fa5ae9e",
+    "source_archive_url": "https://ppa.launchpadcontent.net/mondinmr/wine-adv/ubuntu/pool/main/w/wine-adv/wine-adv_11.20+git20261028.66caeb4.orig.tar.gz",
+    "source_archive_sha256": "9895fa3dac81df69b72c3edfaa56fbf0c7cf8b23bc884594ece9fd9405b613a5",
+    "source_archive_size": 75616886,
+    "ppa_signer": "7E9DAB7AC8368E789ED6B404DC8DEB71FAED001B",
+    "debian_patches": [
+      {
+        "name": "0001-ncrypt-enum-algorithms.patch",
+        "sha256": "ed7ee5a57fb692d6822217ebc452a0c82adc69b6546b998e6839553025b983a3"
+      },
+      {
+        "name": "0002-ntdll-split-lock-suspend-experimental.patch",
+        "sha256": "a53ba73054d83da18f54ebb8dfb75b4d5a3ece22b27c666f31eceadf0c01a73b"
+      },
+      {
+        "name": "0003-ntdll-pack-token-request.patch",
+        "sha256": "3c4987d4bd5ca1d2a1190948d231e65bd238aca0cf362f0183508b20a717fe91"
+      },
+      {
+        "name": "0004-services-use-service-token.patch",
+        "sha256": "ee230937ca9c95b57c4e9b4e31d93444327b06f0eb5016e119d882bff25d8858"
+      },
+      {
+        "name": "0005-wmi-inprocess-marshalling-experimental.patch",
+        "sha256": "b8bebf76315ce6fee1619c85b73e53b1d17b9c80d79ef41762995c583f2cd402"
+      }
+    ]
+  },
+  "build": {
+    "target": "dlls/shell32/x86_64-windows/shell32.dll",
+    "artifact_sha256": "9bba0954e285661d63002acbfaec9db1ff68944b68e6053b3e5b2a8fded8241b",
+    "artifact_size": 13123584,
+    "original_shell32_sha256": "da7f47affb6dc2f08ec0ef902ce000f725b5f52b21a35fdcec11af48d139344a",
+    "export_ordinals_names_identical": true,
+    "export_count": 1216,
+    "import_names_symbols_identical": true,
+    "import_dll_count": 7,
+    "delay_import_dll_count": 7,
+    "delay_import_names_symbols_identical": true,
+    "build_exit_code": 0,
+    "configuration_difference": "--without-x avoids missing host X11 development files; shell32 has no HAVE_/SONAME_ platform dependency conditionals. No host drivers are installed or replaced."
+  },
+  "regression": {
+    "checks": 133,
+    "baseline_failures": 25,
+    "patched_failures": 0,
+    "baseline_exit_code": 1,
+    "patched_exit_code": 0,
+    "same_test_executable_sha256": "a54c1e4c8b8594b7794c65f4e9eb41aa77866b9c2ec515b97c14911cecf8ad52",
+    "baseline_mapped_module_sha256": "da7f47affb6dc2f08ec0ef902ce000f725b5f52b21a35fdcec11af48d139344a",
+    "patched_mapped_module_sha256": "9bba0954e285661d63002acbfaec9db1ff68944b68e6053b3e5b2a8fded8241b",
+    "isolated_prefix": true,
+    "production_untouched_by_regression": true,
+    "full_shell32_suite_run": false,
+    "x86_runtime_run": false,
+    "loader_note": "A prefix DLL copy plus shell32=n,b did not select the patched Wine-builtin-marked DLL. Definitive successful test used an independent full runtime overlay with only x64 shell32 replaced and default builtin loading. WINEDLLPATH is searched after the runtime builtin directory in this exact loader source."
+  },
+  "source_hashes": {
+    "original_dlls/shell32/shelllink.c": "b1190731a040419c0815111bffc8c37e72290e192d501575acf3b761b9800c09",
+    "patched_dlls/shell32/shelllink.c": "a230d4ebcae2fea3e86f4e9d07bd757b907718b5eef2388400afb01bea72cd2b",
+    "shell32-removedatablock.patch": "086b163cd92381aa9e49288313a83516ae933f57b49a93fc494d21eb5e8072e8",
+    "tests/shelllink-remove.c": "e4253c422bbb66c7de6357318b5f28181b5017e8b07cdd800d2a7335a00abcd4"
+  },
+  "references": [
+    {
+      "title": "Wine clean-room policy discussion",
+      "url": "https://list.winehq.org/hyperkitty/list/wine-gitlab%40list.winehq.org/thread/ABYYL5GDG2JA7P25CUY7V3W5BJ3MGWLD/"
+    },
+    {
+      "title": "Wine policy clarification",
+      "url": "https://list.winehq.org/hyperkitty/list/wine-devel%40list.winehq.org/message/PKPXWOWINTTYWEE5CKLDXGNDBDFCAET4/"
+    },
+    {
+      "title": "Microsoft RemoveDataBlock documentation",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-ishelllinkdatalist-removedatablock"
+    },
+    {
+      "title": "Wine mirror shelllink source inspected",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/master/dlls/shell32/shelllink.c",
+      "finding": "RemoveDataBlock still unconditional E_NOTIMPL in retrieved source; browser indicated crawled2 days earlier; no fresh commit pinned."
+    },
+    {
+      "title": "Wine mirror shelllink tests",
+      "url": "https://raw.githubusercontent.com/wine-mirror/wine/master/dlls/shell32/tests/shelllink.c",
+      "finding": "Existing test_datalink documents Vista+ legacy product-flag limitation; no native test run in this experiment."
+    },
+    {
+      "title": "ReactOS ShellLink source",
+      "url": "https://raw.githubusercontent.com/reactos/reactos/master/dll/win32/shell32/CShellLink.cpp",
+      "finding": "RemoveDataBlock returns S_OK and dirty after actual removal, S_FALSE otherwise; not a Windows reference run."
+    }
+  ],
+  "sanitization": "No binaries, package payloads, project data, credentials, host usernames, absolute local paths, PIDs or inode identities included. Dummy advertised-component string in regression is derived from existing Wine test fixture."
+}

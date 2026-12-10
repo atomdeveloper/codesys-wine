@@ -1,0 +1,38 @@
+--- a/dlls/shell32/shelllink.c
++++ b/dlls/shell32/shelllink.c
+@@ -2244,8 +2244,33 @@
+ static HRESULT WINAPI
+ ShellLink_RemoveDataBlock( IShellLinkDataList* iface, DWORD dwSig )
+ {
+-    FIXME("(%p)->(%lu): stub\n", iface, dwSig);
+-    return E_NOTIMPL;
++    IShellLinkImpl *This = impl_from_IShellLinkDataList(iface);
++    WCHAR **data;
++
++    TRACE("(%p)->(%08lx)\n", This, dwSig);
++
++    switch (dwSig)
++    {
++    case EXP_DARWIN_ID_SIG:
++        data = &This->sComponent;
++        break;
++    case EXP_SZ_ICON_SIG:
++        /* The legacy product block is saved with this signature.  The
++         * ordinary icon location string is separate and must be retained. */
++        data = &This->sProduct;
++        break;
++    default:
++        FIXME("unhandled datablock %08lx\n", dwSig);
++        return E_NOTIMPL;
++    }
++
++    if (!*data)
++        return S_FALSE;
++
++    free(*data);
++    *data = NULL;
++    This->bDirty = TRUE;
++    return S_OK;
+ }
+ 
+ static HRESULT WINAPI

@@ -1,0 +1,29 @@
+SHELL32_MODULE C:\windows\system32\shell32.dll
+TEST ordinary icon -> absent block 7 removal -> real file save -> reload
+FAIL line 150: IShellLinkDataList_RemoveDataBlock(link.dl, EXP_SZ_ICON_SIG) returned 0x80004001, expected 0x1
+FAIL line 151: IShellLinkDataList_RemoveDataBlock(link.dl, EXP_DARWIN_ID_SIG) returned 0x80004001, expected 0x1
+FAIL line 161: IShellLinkDataList_RemoveDataBlock(link.dl, EXP_SZ_ICON_SIG) returned 0x80004001, expected 0x1
+FAIL line 182: IShellLinkDataList_RemoveDataBlock(link.dl, EXP_SZ_ICON_SIG) returned 0x80004001, expected 0x1
+TEST existing Wine legacy blocks 7 and 6: removal, dirty state and serialization
+FAIL line 211: IShellLinkDataList_RemoveDataBlock(link.dl, EXP_SZ_ICON_SIG) returned 0x80004001, expected 0
+FAIL line 212: IPersistFile_IsDirty(link.pf) returned 0x1, expected 0
+FAIL line 139: flags 0x1840, expected 0x1040 under mask 0x1840
+FAIL line 215: IShellLinkDataList_RemoveDataBlock(link.dl, EXP_SZ_ICON_SIG) returned 0x80004001, expected 0x1
+FAIL line 216: IPersistFile_IsDirty(link.pf) returned 0x1, expected 0
+FAIL line 86: saved product flag 0x18c0
+FAIL line 121: saved block 7 count 1, expected 0
+FAIL line 223: IShellLinkDataList_RemoveDataBlock(link.dl, EXP_SZ_ICON_SIG) returned 0x80004001, expected 0x1
+FAIL line 226: IShellLinkDataList_RemoveDataBlock(link.dl, EXP_DARWIN_ID_SIG) returned 0x80004001, expected 0
+FAIL line 227: IPersistFile_IsDirty(link.pf) returned 0x1, expected 0
+FAIL line 139: flags 0x1840, expected 0x40 under mask 0x1840
+FAIL line 230: IShellLinkDataList_CopyDataBlock(link.dl, EXP_DARWIN_ID_SIG, &block) returned 0, expected 0x80004005
+FAIL line 231: removed component block remains accessible
+FAIL line 232: IShellLinkDataList_RemoveDataBlock(link.dl, EXP_DARWIN_ID_SIG) returned 0x80004001, expected 0x1
+FAIL line 233: IPersistFile_IsDirty(link.pf) returned 0x1, expected 0
+FAIL line 86: saved product flag 0x18c0
+FAIL line 87: saved component flag 0x18c0
+FAIL line 121: saved block 7 count 1, expected 0
+FAIL line 122: saved block 6 count 1, expected 0
+FAIL line 240: IShellLinkDataList_RemoveDataBlock(link.dl, EXP_DARWIN_ID_SIG) returned 0x80004001, expected 0x1
+FAIL line 241: IShellLinkDataList_RemoveDataBlock(link.dl, EXP_SZ_ICON_SIG) returned 0x80004001, expected 0x1
+RESULT checks=133 failures=25

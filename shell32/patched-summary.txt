@@ -1,0 +1,4 @@
+SHELL32_MODULE C:\windows\system32\shell32.dll
+TEST ordinary icon -> absent block 7 removal -> real file save -> reload
+TEST existing Wine legacy blocks 7 and 6: removal, dirty state and serialization
+RESULT checks=133 failures=0

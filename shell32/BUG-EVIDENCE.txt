@@ -1,0 +1,56 @@
+Observed issue: IShellLinkDataList::RemoveDataBlock returns E_NOTIMPL for an absent icon-environment block
+
+Observed environment: x64 CODESYS V3.5 SP22 Patch6 on Wine-ADV11.20
+(snapshot66caeb4). CODESYS package management creates normal shortcuts for the
+Visual Styles Editor and HTML5 Control Editor. After SetIconLocation it calls
+RemoveDataBlock(0xA0000007). Wine's unconditional E_NOTIMPL propagates through
+managed COM interop and prevents the shortcut installation item from completing.
+No PLC, project, vendor package or license change is needed to demonstrate it.
+
+Minimal API sequence for an independent reproducer
+1. CoInitialize; CoCreateInstance(CLSID_ShellLink, IID_IShellLinkW).
+2. QueryInterface for IShellLinkDataList and IPersistFile.
+3. SetPath to an existing harmless local file, then SetIconLocation using an
+   ordinary absolute icon path and a nonzero icon index.
+4. Call RemoveDataBlock(EXP_SZ_ICON_SIG), signature0xA0000007, when no extra-data
+   block with that signature has been added. Record the HRESULT and IsDirty.
+5. Save to a temporary .lnk, release, create a new ShellLink and load that file.
+6. Read back icon path/index and ordinary target. Record whether they survived.
+7. Delete only the temporary shortcut. Do not invoke Resolve or execute a target.
+
+Observed local results
+- Original Wine module returns0x80004001 (E_NOTIMPL) at step4.
+- Experimental patched module returns0x00000001 (S_FALSE) for an absent block.
+- With that local change, the CODESYS shortcut installation succeeds.
+- Separate isolated regression: original25 failures/133 checks; patched0/133.
+- The same test executable was used for both, and mapped module hashes were
+  recorded independently. The test did not modify the production installation.
+
+What the local implementation changes
+The experimental patch implements removal for Wine's existing component field
+(signature0xA0000006) and legacy product field(signature0xA0000007). It frees the
+selected stored value, sets it to NULL and marks the link dirty only when data
+was removed. Existing flag computation and serialization then omit that value.
+The ordinary icon-location field remains untouched. Other signatures retain the
+existing E_NOTIMPL result; AddDataBlock remains unimplemented. This is partial API
+coverage, not a general extra-data-block implementation.
+
+Reviewer concerns / missing reference evidence
+- Native Windows HRESULTs have not been observed, including absent/repeated
+  removal, unknown signatures, and dirty state after each call.
+- Microsoft's method documentation states generic success/error behavior; it
+  does not establish the absent-block S_FALSE result. ReactOS independently uses
+  S_FALSE when no block is removed, but that is corroboration, not Windows proof.
+- Modern signature0xA0000007 denotes IconEnvironmentDataBlock. This Wine source
+  also reuses it for a legacy advertised product field. Existing upstream tests
+  explicitly note that SLDF_HAS_LOGO3ID is unsupported on Vista and later.
+- The test for legacy block7 exercises the Wine representation and must not be
+  copied as a Windows-conformance expectation. Actual present icon-environment
+  blocks and modern Windows behavior need independent investigation.
+- No full shell32 test-suite run or 32-bit runtime execution was performed.
+- The current retrievable wine-mirror master source still shows a stub. This was
+  a browser-cached source observation, not a pinned fresh upstream commit or an
+  exhaustive search of every open merge request.
+- The implementation and test were LLM-generated and are ineligible as Wine
+  contributions under the project's clean-room policy. Independent authorship
+  and reference behavior are needed for an upstream fix.
