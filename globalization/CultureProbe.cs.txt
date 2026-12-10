@@ -1,0 +1,38 @@
+// Local diagnostic reproducer prepared with AI assistance.
+// Not submitted or represented as eligible Wine source/test contribution.
+using System;
+using System.ComponentModel;
+using System.Globalization;
+
+internal static class CultureProbe
+{
+    private static int failures;
+
+    private static void Check(string name, Func<string> operation)
+    {
+        try { Console.WriteLine("PASS " + name + ": " + operation()); }
+        catch (Exception error)
+        {
+            failures++;
+            Console.WriteLine("FAIL " + name + ": " + error);
+        }
+    }
+
+    private static int Main()
+    {
+        Console.WriteLine("CLR " + Environment.Version + " ptr=" + IntPtr.Size
+            + " NLS=" + Environment.GetEnvironmentVariable("DOTNET_SYSTEM_GLOBALIZATION_USENLS"));
+        if (IntPtr.Size != 4 || Environment.Version.ToString() != "8.0.14")
+        {
+            Console.WriteLine("Expected x86 .NET 8.0.14 for this reproduction.");
+            return 2;
+        }
+        Check("direct de", () => CultureInfo.GetCultureInfo("de").Name);
+        Check("all cultures", () => CultureInfo.GetCultures(CultureTypes.AllCultures).Length.ToString());
+        Check("converter cultures", () => CultureInfo.GetCultures(
+            CultureTypes.NeutralCultures | CultureTypes.SpecificCultures).Length.ToString());
+        Check("de converter", () => TypeDescriptor.GetConverter(typeof(CultureInfo))
+            .ConvertFromInvariantString("de").ToString());
+        return failures == 0 ? 0 : 1;
+    }
+}

@@ -1,0 +1,9 @@
+Sanitized actual output from fuller original probe (also included Newtonsoft13.0.1).
+Assembly-location lines removed; test outcomes and exception text unchanged.
+
+CLR 8.0.14 ptr=4 NLS=1
+PASS direct de: de
+PASS all cultures: 987
+PASS converter cultures: 987
+PASS de converter: de
+PASS json culture dictionary: 2

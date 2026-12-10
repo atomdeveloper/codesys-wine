@@ -1,0 +1,56 @@
+Publication route checked 2026-12-09 (America/Edmonton)
+
+Code review destination: https://gitlab.winehq.org/wine/wine
+Submission guide: https://gitlab.winehq.org/wine/wine/-/wikis/Submitting-Patches
+GitHub https://github.com/wine-mirror/wine is a mirror of that GitLab repository.
+Recent Wine maintainers explicitly direct patches to GitLab merge requests.
+Do not assume a pull request on the GitHub mirror reaches the review workflow.
+
+Globalization evidence belongs on the existing Wine Bugzilla issue:
+https://bugs.winehq.org/show_bug.cgi?id=59679
+This was renamed to .NET apps crash on Wine due to invalid ICU locale "bgc".
+Bug59793 (Zeiss installer) was marked a duplicate, with an NLS workaround.
+A current RESOLVED/FIXED status or fixing commit could not be verified: the
+live Bugzilla page/API and GitLab wiki were unavailable to automated readers
+behind site protection. Searchable older notification archives do not establish
+current status. Recheck in a normal browser before posting, and do not open a
+duplicate report. No claim is made that current upstream master still fails.
+
+AI POLICY -- VERIFIED FROM PRIMARY MAINTAINER MESSAGES
+Alexandre Julliard explicitly declined LLM-generated Wine code in April2026,
+and reiterated in MR11316 that testing/review does not fix authorship/license
+provenance; a generated test had to be redone without LLM assistance.
+https://list.winehq.org/hyperkitty/list/wine-devel%40list.winehq.org/message/PKPXWOWINTTYWEE5CKLDXGNDBDFCAET4/
+https://list.winehq.org/hyperkitty/list/wine-gitlab%40list.winehq.org/thread/ABYYL5GDG2JA7P25CUY7V3W5BJ3MGWLD/
+Current policy destinations (direct automated access blocked):
+https://gitlab.winehq.org/wine/wine/-/wikis/Clean-Room-Guidelines
+https://gitlab.winehq.org/wine/wine/-/wikis/Developer-FAQ#can-i-contribute-code-generated-by-a-large-language-model-llm-tool
+
+Therefore this bundle is diagnostic evidence, not a submission-ready Wine code
+contribution. Share a concise, personally verified factual report and workaround
+with provenance disclosed. An independently written implementation/test that
+meets Wine's current rules can follow through GitLab. Do not remove AI attribution
+or add a human sign-off to imply a different origin.
+
+AUTHOR / DCO LIMIT
+Proper authorship and an LGPL-compatible license are explicit maintainer
+requirements. The exact current Signed-off-by/DCO form could not be verified
+from the blocked submission guide. Older email workflow instructions differ
+from GitLab-era discussion; do not import a generic Linux DCO assumption or
+invent an author's name/email. A prose Bugzilla observation needs no source
+commit. For any later eligible MR, confirm the live guide and use the real
+contributor's accurate authorship and any required certification.
+
+PRACTICAL NEXT ACTION
+Review the factual draft, verify the existing bug's current state in a normal
+browser, authenticate to WineHQ, and post the observed results/workaround there.
+This repository is an independent experimental reference. It does not claim
+a WineHQ submission, upstream merge, or endorsement by Wine or CODESYS.
+
+OTHER SOURCES
+Documented .NET NLS setting:
+https://learn.microsoft.com/en-us/dotnet/core/runtime-config/globalization#nls
+Official duplicate/workaround discussion:
+https://list.winehq.org/hyperkitty/list/wine-bugs%40list.winehq.org/2026/6/?count=100&page=13&view=messages
+Recent official merge-request direction:
+https://list.winehq.org/hyperkitty/list/wine-bugs%40list.winehq.org/thread/ZSWGHQHLVDFBDNXRWQ52777WEP5FZ7EL/

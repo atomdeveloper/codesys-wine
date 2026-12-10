@@ -1,0 +1,34 @@
+Additional reproducible observation for Wine bug59679.
+
+Environment: WineADV11.20 based on Wine revision66caeb4; Linux/KDE neon
+(Ubuntu noble); genuine Windows x86 Microsoft.NETCore.App8.0.14. This is a
+locally patched Wine build (unrelated shell32 and X11 display fixes), not a
+fresh upstream-master or stock Wine build; no stock/latest-Wine retest yet.
+
+In the same process and runtime:
+- CultureInfo.GetCultureInfo("de") succeeds.
+- CultureInfo.GetCultures(AllCultures) throws CultureNotFoundException:
+  "bgc is an invalid culture identifier", from CultureData.IcuEnumCultures.
+- GetCultures(NeutralCultures|SpecificCultures) fails identically.
+- TypeDescriptor.GetConverter(typeof(CultureInfo)).ConvertFromInvariantString("de")
+  also fails, because CultureInfoConverter.GetStandardValues enumerates cultures.
+- Newtonsoft.Json13.0.1 parsing a dictionary keyed by CultureInfo consequently
+  reports that "de" cannot be converted to a dictionary key. That wrapper error
+  can hide this unrelated failing locale and mislead application diagnosis.
+
+Repeating with only DOTNET_SYSTEM_GLOBALIZATION_USENLS=1 changes all these
+checks to success:987 enumerated cultures, converter result "de", and2 parsed
+culture-keyed dictionary entries. ICU process exited1, NLS process exited0.
+NLS also allowed the affected .NET8 installer to retrieve its package catalog
+and reopen its GUI without the former culture exception. No package changes
+were required by this workaround.
+
+Investigation and diagnostic source were prepared with AI assistance. This
+report supplies observed behavior and the documented NLS workaround; it is
+not a generated Wine source/test patch. No proprietary binaries or projects
+are attached. A reduced diagnostic can be provided subject to maintainer
+preference, but it should not be incorporated as an AI-generated Wine test.
+
+Please keep this on the existing issue rather than treating it as a new bug.
+Current issue status/fix was not visible to our automated reader because the
+Bugzilla page required a browser challenge. Please verify status before posting.

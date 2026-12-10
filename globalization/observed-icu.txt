@@ -1,0 +1,53 @@
+Sanitized actual output from fuller original probe (also included Newtonsoft13.0.1).
+Assembly-location lines removed; test outcomes and exception text unchanged.
+
+CLR 8.0.14 ptr=4 NLS=0
+PASS direct de: de
+FAIL all cultures: System.Globalization.CultureNotFoundException: Culture is not supported. (Parameter 'name')
+bgc is an invalid culture identifier.
+   at System.Globalization.CultureInfo.GetCultureInfo(String name)
+   at System.Globalization.CultureData.IcuEnumCultures(CultureTypes types)
+   at System.Globalization.CultureData.GetCultures(CultureTypes types)
+   at System.Globalization.CultureInfo.GetCultures(CultureTypes types)
+   at CultureProbe.<Main>b__1()
+   at CultureProbe.Test(String name, Func`1 action)
+FAIL converter cultures: System.Globalization.CultureNotFoundException: Culture is not supported. (Parameter 'name')
+bgc is an invalid culture identifier.
+   at System.Globalization.CultureInfo.GetCultureInfo(String name)
+   at System.Globalization.CultureData.IcuEnumCultures(CultureTypes types)
+   at System.Globalization.CultureData.GetCultures(CultureTypes types)
+   at System.Globalization.CultureInfo.GetCultures(CultureTypes types)
+   at CultureProbe.<Main>b__2()
+   at CultureProbe.Test(String name, Func`1 action)
+FAIL de converter: System.Globalization.CultureNotFoundException: Culture is not supported. (Parameter 'name')
+bgc is an invalid culture identifier.
+   at System.Globalization.CultureInfo.GetCultureInfo(String name)
+   at System.Globalization.CultureData.IcuEnumCultures(CultureTypes types)
+   at System.Globalization.CultureData.GetCultures(CultureTypes types)
+   at System.Globalization.CultureInfo.GetCultures(CultureTypes types)
+   at System.ComponentModel.CultureInfoConverter.GetStandardValues(ITypeDescriptorContext context)
+   at System.ComponentModel.CultureInfoConverter.ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, Object value)
+   at System.ComponentModel.TypeConverter.ConvertFromInvariantString(String text)
+   at CultureProbe.<Main>b__3()
+   at CultureProbe.Test(String name, Func`1 action)
+FAIL json culture dictionary: Newtonsoft.Json.JsonSerializationException: Could not convert string 'de' to dictionary key type 'System.Globalization.CultureInfo'. Create a TypeConverter to convert from the string to the key type object. Path 'de', line 1, position 6.
+ ---> Newtonsoft.Json.JsonSerializationException: Error converting value "de" to type 'System.Globalization.CultureInfo'. Path 'de', line 1, position 6.
+ ---> System.ArgumentException: Could not cast or convert from System.String to System.Globalization.CultureInfo.
+   at Newtonsoft.Json.Utilities.ConvertUtils.EnsureTypeAssignable(Object value, Type initialType, Type targetType)
+   at Newtonsoft.Json.Utilities.ConvertUtils.ConvertOrCast(Object initialValue, CultureInfo culture, Type targetType)
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.EnsureType(JsonReader reader, Object value, CultureInfo culture, JsonContract contract, Type targetType)
+   --- End of inner exception stack trace ---
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.EnsureType(JsonReader reader, Object value, CultureInfo culture, JsonContract contract, Type targetType)
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.PopulateDictionary(IDictionary dictionary, JsonReader reader, JsonDictionaryContract contract, JsonProperty containerProperty, String id)
+   --- End of inner exception stack trace ---
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.PopulateDictionary(IDictionary dictionary, JsonReader reader, JsonDictionaryContract contract, JsonProperty containerProperty, String id)
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.CreateObject(JsonReader reader, Type objectType, JsonContract contract, JsonProperty member, JsonContainerContract containerContract, JsonProperty containerMember, Object existingValue)
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.CreateValueInternal(JsonReader reader, Type objectType, JsonContract contract, JsonProperty member, JsonContainerContract containerContract, JsonProperty containerMember, Object existingValue)
+   at Newtonsoft.Json.Serialization.JsonSerializerInternalReader.Deserialize(JsonReader reader, Type objectType, Boolean checkAdditionalContent)
+   at Newtonsoft.Json.JsonSerializer.DeserializeInternal(JsonReader reader, Type objectType)
+   at Newtonsoft.Json.JsonSerializer.Deserialize(JsonReader reader, Type objectType)
+   at Newtonsoft.Json.JsonConvert.DeserializeObject(String value, Type type, JsonSerializerSettings settings)
+   at Newtonsoft.Json.JsonConvert.DeserializeObject[T](String value, JsonSerializerSettings settings)
+   at Newtonsoft.Json.JsonConvert.DeserializeObject[T](String value)
+   at CultureProbe.<Main>b__4()
+   at CultureProbe.Test(String name, Func`1 action)
