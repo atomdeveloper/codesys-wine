@@ -1,0 +1,47 @@
+CODESYS launcher and MCP notes
+
+Multiple IDE windows
+A Windows batch originally redirected every CODESYS launch into the same file:
+  CODESYS.exe ... > C:\codesys-gui.log 2>&1
+While the first IDE kept that output handle open, another launch failed with
+Sharing violation before CODESYS started. Give each launch a unique output log,
+for example a UTC timestamp plus the launching process ID, and quote its path.
+This was a launcher defect, not evidence that Wine cannot run multiple IDEs.
+
+Manual MCP startup
+The normal batch invokes only:
+  CODESYS.exe --profile="CODESYS V3.5 SP22 Patch 6"
+No startup --runscript and no --textPrompts are required for normal GUI use.
+Open Tools > Enable MCP Server in the window that should receive MCP requests.
+Disable it there before enabling it in another IDE instance.
+Official single-server restriction:
+https://content.helpme-codesys.com/en/CODESYS%20Development%20System%20MCP%20Server/_idemcp_cmd_enable_mcp_server.html
+
+Installer NLS workaround
+Set DOTNET_SYSTEM_GLOBALIZATION_USENLS=1 only for APInstaller.GUI.exe and its
+children. It selects .NET's supported Windows NLS backend in place of ICU.
+Do not confuse this with invariant-globalization mode; the latter removes
+normal culture-specific behavior and was not the tested workaround.
+https://learn.microsoft.com/en-us/dotnet/core/runtime-config/globalization#nls
+
+Codex connection on the same host
+Configure a STDIO server using the official CodesysMCPBridge.exe from the same
+CODESYS installation/add-on version. The wrapper must launch that bridge with
+the correct dedicated Wine loader and prefix. Keep diagnostic text off stdout,
+which carries MCP JSON-RPC; send diagnostics to stderr.
+
+Example config structure; replace the example command with your actual wrapper:
+[mcp_servers.codesys]
+command = "/absolute/path/to/codesys-mcp-wrapper"
+startup_timeout_sec = 60
+tool_timeout_sec = 120
+
+Local Codex clients share ~/.codex/config.toml on the same Codex host; project
+configuration can also apply. Enable the CODESYS server, then restart the MCP
+connection in Codex Settings > MCP servers. A fresh bridge can enumerate tools
+without an enabled IDE server, so verify an actual read-only project-status
+call as well. The local wrapper path is not a remote service address and cannot
+simply be copied to a different host or a cloud container.
+https://learn.chatgpt.com/docs/extend/mcp?surface=cli
+
+All examples and diagnostic guidance here were prepared with AI assistance.

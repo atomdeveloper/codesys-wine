@@ -1,0 +1,19 @@
+License scope
+
+SPDX-License-Identifier: LGPL-2.1-or-later
+
+Except where a file or included upstream notice states otherwise, the new
+diagnostic sources, helper scripts, reproduction instructions, and original
+documentation in this repository are offered under the GNU Lesser General
+Public License, version 2.1 or (at your option) any later version. See LICENSE.
+
+Wine source context and modifications in the patch files retain Wine's existing
+copyright notices and LGPL terms. Existing third-party notices are preserved.
+A link to an external work does not relicense that external work. Factual test
+observations are supplied with their provenance and stated limitations.
+
+AI assistance was used to investigate, generate code/tests, and prepare the
+documentation. This license designation does not claim that Wine accepts the
+provenance of AI-generated material. Wine's contribution policy remains
+separate; do not submit this code/tests as eligible upstream contributions or
+remove the AI disclosure. No endorsement by Wine or CODESYS is implied.
